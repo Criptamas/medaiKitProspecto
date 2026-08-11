@@ -1,0 +1,53 @@
+---
+import { reasons } from '../data/site';
+---
+
+<section id="por-que" class="section" aria-labelledby="porque-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Por qué esta audiencia</p>
+      <h2 id="porque-title">Tres razones, sin relleno</h2>
+    </div>
+
+    <div class="reasons">
+      {
+        reasons.map((r) => (
+          <article class="reason reveal">
+            <span class="reason__mark" aria-hidden="true" />
+            <h3 class="reason__title">{r.title}</h3>
+            <p class="reason__body">{r.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .reasons {
+    display: grid;
+    gap: var(--space-card-gap);
+  }
+  .reason__mark {
+    display: block;
+    width: 2.5rem;
+    height: 0;
+    margin-bottom: 1.1rem;
+    border-top: 2px solid var(--color-blue-ink);
+  }
+  .reason__title {
+    color: var(--color-blue-ink);
+  }
+  .reason__body {
+    margin-top: 0.7rem;
+    color: var(--color-ink-soft);
+    max-width: 40ch;
+  }
+
+  @media (min-width: 48rem) {
+    .reasons {
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(1.5rem, 0.5rem + 2.5vw, 3rem);
+    }
+  }
+</style>

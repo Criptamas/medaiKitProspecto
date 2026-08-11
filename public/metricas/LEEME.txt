@@ -1,0 +1,15 @@
+CAPTURAS DE MÉTRICAS
+====================
+
+1. Guarda aquí tus capturas de pantalla (PNG o JPG).
+   Ejemplos de nombres:  tiktok.png   instagram.png   telegram.png
+
+2. Abre  src/data/site.ts  y busca la lista  "captures".
+   Quita el // de cada línea que uses y pon el nombre exacto de tu archivo.
+
+3. Guarda. Listo: aparecen en la sección "La red".
+
+Consejo: recorta las capturas antes de subirlas (que se vea solo el panel,
+sin la barra del navegador). Ideal < 400 KB por imagen.
+
+Puedes borrar este archivo cuando quieras.

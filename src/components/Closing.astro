@@ -1,0 +1,38 @@
+---
+import { closing } from '../data/site';
+import WhatsappButton from './WhatsappButton.astro';
+---
+
+<section id="contacto" class="section closing" aria-labelledby="closing-title">
+  <div class="wrap closing__inner reveal">
+    <h2 id="closing-title" class="closing__title">{closing.title}</h2>
+    <p class="lead closing__body">{closing.body}</p>
+    <WhatsappButton label="Escribir por WhatsApp" variant="blue" size="lg" />
+  </div>
+</section>
+
+<style>
+  .closing__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.1rem;
+  }
+  .closing__title {
+    max-width: 20ch;
+  }
+  .closing__body {
+    max-width: 46ch;
+    color: var(--color-ink-soft);
+  }
+  .closing__inner :global(.btn) {
+    margin-top: 0.6rem;
+  }
+
+  @media (min-width: 48rem) {
+    .closing__inner {
+      align-items: center;
+      text-align: center;
+    }
+  }
+</style>

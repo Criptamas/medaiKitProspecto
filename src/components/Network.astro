@@ -1,0 +1,222 @@
+---
+import { channels, networkTotals, captures } from '../data/site';
+---
+
+<section id="red" class="section section--tint" aria-labelledby="red-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">La red</p>
+      <h2 id="red-title">Cinco canales, una sola audiencia</h2>
+      <p class="lead measure">
+        Jugadores activos de animalitos y loterías en Venezuela. Estas son las cifras reales,
+        canal por canal.
+      </p>
+    </div>
+
+    <ul class="channels reveal">
+      {
+        channels.map((c) => (
+          <li class="channel">
+            <div class="channel__line">
+              <span class="channel__name">
+                {c.name}
+                {c.handle && <span class="channel__handle mono"> {c.handle}</span>}
+              </span>
+              <span class="channel__dots" aria-hidden="true" />
+              <span class="channel__value mono">
+                {c.followers} <span class="channel__unit">{c.unit}</span>
+              </span>
+            </div>
+            {c.note && <p class="channel__note">{c.note}</p>}
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="totals reveal">
+      <div class="total">
+        <span class="total__num mono">{networkTotals.followers}</span>
+        <span class="total__label">seguidores en {networkTotals.channels} canales</span>
+      </div>
+      <div class="total total--accent">
+        <span class="total__num mono">{networkTotals.reachPerPiece}</span>
+        <span class="total__label">impresiones por pieza distribuida en la red completa</span>
+      </div>
+    </div>
+
+    {/* {{CAPTURAS_METRICAS}} — se editan en src/data/site.ts */}
+    {
+      captures.length > 0 ? (
+        <div class="captures-grid reveal" role="group" aria-label="Capturas de los paneles de estadísticas">
+          {captures.map((c) => (
+            <figure class="capture">
+              <img
+                src={c.src}
+                alt={c.alt}
+                width={c.width}
+                height={c.height}
+                loading="lazy"
+                decoding="async"
+              />
+              {c.caption && <figcaption class="capture__cap mono">{c.caption}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      ) : (
+        <figure class="captures reveal" aria-label="Capturas de los paneles de estadísticas">
+          <div class="captures__slot">
+            <p class="mono">{'{{CAPTURAS_METRICAS}}'}</p>
+            <p class="captures__hint">
+              Añade tus capturas en <span class="mono">src/data/site.ts</span> (lista{' '}
+              <span class="mono">captures</span>).
+            </p>
+          </div>
+        </figure>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .channels {
+    list-style: none;
+    margin: var(--space-block) 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .channel {
+    padding-block: clamp(0.9rem, 0.7rem + 0.6vw, 1.25rem);
+    border-top: 1px solid var(--color-line);
+  }
+  .channel:last-child {
+    border-bottom: 1px solid var(--color-line);
+  }
+  .channel__line {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+  .channel__name {
+    font-weight: 600;
+    font-size: var(--text-lead);
+    color: var(--color-ink);
+  }
+  .channel__handle {
+    color: var(--color-blue-ink);
+    font-size: var(--text-mono);
+    font-weight: 400;
+  }
+  .channel__dots {
+    flex: 1 1 auto;
+    align-self: center;
+    border-bottom: 1.5px dotted var(--color-blue);
+    min-width: 1.5rem;
+    opacity: 0.7;
+  }
+  .channel__value {
+    font-size: var(--text-lead);
+    color: var(--color-ink);
+    white-space: nowrap;
+    font-weight: 700;
+  }
+  .channel__unit {
+    font-size: var(--text-label);
+    color: var(--color-ink-soft);
+    font-weight: 400;
+  }
+  .channel__note {
+    margin-top: 0.35rem;
+    font-size: var(--text-mono);
+    color: var(--color-ink-soft);
+  }
+
+  .totals {
+    margin-top: var(--space-block);
+    display: grid;
+    gap: var(--space-card-gap);
+  }
+  .total {
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    padding: clamp(1.1rem, 0.9rem + 0.8vw, 1.6rem);
+  }
+  .total__num {
+    display: block;
+    font-size: var(--text-price);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-blue-ink);
+  }
+  .total--accent .total__num {
+    color: var(--color-ink);
+  }
+  .total__label {
+    display: block;
+    margin-top: 0.6rem;
+    font-size: var(--text-body);
+    color: var(--color-ink-soft);
+    max-width: 30ch;
+  }
+
+  .captures {
+    margin: var(--space-block) 0 0;
+  }
+  .captures__slot {
+    border: 2px dashed var(--color-blue);
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--color-paper) 70%, transparent);
+    padding: clamp(2rem, 1.5rem + 3vw, 3.5rem) 1.5rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .captures__slot > .mono {
+    color: var(--color-blue-ink);
+    font-size: var(--text-mono);
+    letter-spacing: 0.04em;
+  }
+  .captures__hint {
+    color: var(--color-ink-soft);
+    font-size: var(--text-mono);
+    max-width: 40ch;
+  }
+
+  /* Cuadrícula de capturas reales */
+  .captures-grid {
+    margin-top: var(--space-block);
+    display: grid;
+    gap: var(--space-card-gap);
+  }
+  .capture {
+    margin: 0;
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--color-paper);
+  }
+  .capture img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .capture__cap {
+    padding: 0.7rem 0.9rem;
+    font-size: var(--text-label);
+    letter-spacing: 0.04em;
+    color: var(--color-ink-soft);
+    border-top: 1px solid var(--color-line);
+  }
+
+  @media (min-width: 48rem) {
+    .totals {
+      grid-template-columns: 1fr 1fr;
+    }
+    .captures-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

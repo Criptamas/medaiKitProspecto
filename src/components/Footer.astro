@@ -1,0 +1,41 @@
+---
+import { site } from '../data/site';
+---
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <img
+      class="footer__avatar"
+      src={site.avatar}
+      width="28"
+      height="28"
+      loading="lazy"
+      decoding="async"
+      alt={`Logo de ${site.handle}`}
+    />
+    <span class="mono">{site.handle}</span>
+    <span aria-hidden="true">·</span>
+    <span class="mono">{site.year}</span>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--color-line);
+    padding-block: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+  }
+  .footer__inner {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-ink-soft);
+    font-size: var(--text-mono);
+  }
+  .footer__avatar {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    border: 1px solid var(--color-line);
+  }
+</style>

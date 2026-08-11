@@ -1,0 +1,48 @@
+---
+import { conditions } from '../data/site';
+---
+
+<section id="condiciones" class="section" aria-labelledby="condiciones-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Condiciones</p>
+      <h2 id="condiciones-title">Las reglas, claras desde el principio</h2>
+    </div>
+
+    <ul class="conditions reveal">
+      {
+        conditions.map((c) => (
+          <li class="condition">
+            <span class="condition__mark" aria-hidden="true" />
+            <span>{c}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .conditions {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.9rem;
+    max-width: 60ch;
+  }
+  .condition {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.85rem;
+    align-items: start;
+    color: var(--color-ink);
+  }
+  .condition__mark {
+    margin-top: 0.62em;
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--color-blue);
+    transform: rotate(45deg);
+  }
+</style>
