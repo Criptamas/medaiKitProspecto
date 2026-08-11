@@ -10,7 +10,7 @@ export const site = {
   whatsapp: '584123290941',
 
   /** {{DOMINIO}} — dominio final con https, sin barra al final (para meta tags y OG) */
-  domain: 'https://propuesta.elprospectove.com',
+  domain: 'https://elprospectove.netlify.app/',
 
   /** {{AVATAR}} — foto o logo de la marca. Reemplaza /public/avatar.svg (o sube un .png y cambia esta ruta). */
   avatar: '/avatar.svg',
