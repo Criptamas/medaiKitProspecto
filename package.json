@@ -11,6 +11,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "og": "node scripts/generate-og.mjs",
+    "og:pp": "node scripts/generate-og-playapuesta.mjs",
     "astro": "astro"
   },
   "keywords": [],
