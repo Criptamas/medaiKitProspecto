@@ -76,7 +76,7 @@ export interface Capture {
 }
 
 export const diagnosisCaptures: Capture[] = [
-  // { src: '/roscadiz-meta-ads.png', alt: 'Anuncios activos de Roscadiz en la Biblioteca de anuncios de Meta', caption: 'Roscadiz · anuncios activos en la Biblioteca de anuncios de Meta' },
+  { src: '/roscadiz-meta-ads.png', alt: 'Anuncios activos de Roscadiz en la Biblioteca de anuncios de Meta', caption: 'Roscadiz · anuncios activos en la Biblioteca de anuncios de Meta' },
 ];
 
 /* ── LA PROPUESTA ──────────────────────────────────────────────────────── */
