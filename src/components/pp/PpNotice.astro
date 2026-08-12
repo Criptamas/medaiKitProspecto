@@ -1,0 +1,42 @@
+---
+import { notice } from '../../data/playapuesta';
+---
+
+<aside class="pp-notice" role="note" aria-label="Aviso sobre la propuesta">
+  <div class="wrap pp-notice__inner">
+    <span class="pp-notice__badge mono">Aviso</span>
+    <p class="pp-notice__text">{notice}</p>
+  </div>
+</aside>
+
+<style>
+  .pp-notice {
+    background: var(--color-orange-pale);
+    border-bottom: 1px solid var(--color-orange);
+  }
+  .pp-notice__inner {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding-block: 0.7rem;
+  }
+  .pp-notice__badge {
+    flex: 0 0 auto;
+    margin-top: 0.05rem;
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+    background: color-mix(in srgb, var(--color-orange) 22%, #fff);
+    border: 1.5px solid var(--color-orange);
+    border-radius: 6px;
+    padding: 0.2rem 0.55rem;
+  }
+  .pp-notice__text {
+    font-size: var(--text-mono);
+    line-height: 1.45;
+    color: var(--color-ink);
+    max-width: 72ch;
+  }
+</style>

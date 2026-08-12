@@ -1,0 +1,214 @@
+---
+import { offer } from '../../data/playapuesta';
+import WhatsappButton from '../WhatsappButton.astro';
+---
+
+<section id="oferta" class="section section--tint" aria-labelledby="oferta-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">{offer.eyebrow}</p>
+      <h2 id="oferta-title">{offer.title}</h2>
+    </div>
+
+    <article class="offer reveal">
+      <span class="offer__seal" aria-hidden="false">{offer.seal}</span>
+
+      <div class="offer__head">
+        <div class="offer__id">
+          <span class="offer__serial mono">{offer.serial}</span>
+          <h3 class="offer__name">{offer.name}</h3>
+          <p class="offer__tagline">{offer.tagline}</p>
+        </div>
+        <p class="offer__price">
+          <span class="offer__amount mono">{offer.price}</span>
+          <span class="offer__period">{offer.period}</span>
+        </p>
+      </div>
+
+      <ul class="offer__list">
+        {
+          offer.includes.map((item) => (
+            <li class="offer__item">
+              <span class="offer__mark" aria-hidden="true" />
+              <div class="offer__itembody">
+                <p class="offer__label">{item.label}</p>
+                <p class="offer__detail">{item.detail}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="offer__cut" role="presentation"></div>
+
+      <div class="offer__foot">
+        <p class="offer__note">{offer.footnote}</p>
+        <WhatsappButton label="Hablemos por WhatsApp" variant="orange" size="lg" block />
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .offer {
+    --pad: clamp(1.5rem, 1.1rem + 2vw, 2.5rem);
+    --notch: var(--color-paper-tint); /* color del hueco = fondo de la sección */
+    position: relative;
+    margin-top: 1rem;
+    background: var(--color-paper);
+    border: 2px solid var(--color-blue-ink);
+    border-radius: 18px;
+    padding: var(--pad);
+  }
+
+  /* Sello naranja rotado — único elemento naranja destacado */
+  .offer__seal {
+    position: absolute;
+    top: -0.95rem;
+    right: 1.1rem;
+    z-index: 2;
+    transform: rotate(-5deg);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+    background: var(--color-orange-pale);
+    border: 2px solid var(--color-orange);
+    border-radius: 6px;
+    padding: 0.4rem 0.7rem;
+  }
+
+  .offer__head {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-bottom: 0.5rem;
+  }
+  .offer__serial {
+    font-size: var(--text-label);
+    letter-spacing: 0.08em;
+    color: var(--color-ink-soft);
+  }
+  .offer__name {
+    margin-top: 0.4rem;
+    color: var(--color-ink);
+  }
+  .offer__tagline {
+    margin-top: 0.6rem;
+    color: var(--color-ink-soft);
+    max-width: 44ch;
+  }
+  .offer__price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+  .offer__amount {
+    font-size: var(--text-hero);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-blue-ink);
+  }
+  .offer__period {
+    font-size: var(--text-lead);
+    color: var(--color-ink-soft);
+    font-family: var(--font-mono);
+  }
+
+  .offer__list {
+    list-style: none;
+    margin: var(--space-block) 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1.1rem;
+  }
+  .offer__item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.9rem;
+    align-items: start;
+  }
+  .offer__mark {
+    margin-top: 0.5em;
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--color-blue);
+    transform: rotate(45deg);
+  }
+  .offer__label {
+    font-weight: 700;
+    color: var(--color-ink);
+    font-size: var(--text-lead);
+  }
+  .offer__detail {
+    margin-top: 0.2rem;
+    color: var(--color-ink-soft);
+    max-width: 60ch;
+  }
+
+  /* Línea de corte perforada + muescas troqueladas */
+  .offer__cut {
+    position: relative;
+    height: 0;
+    margin-block: calc(var(--pad) * 0.9);
+    margin-inline: calc(-1 * var(--pad));
+    border-top: 1.5px dashed var(--color-blue);
+  }
+  .offer__cut::before,
+  .offer__cut::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: var(--notch);
+    transform: translate(-50%, -50%);
+  }
+  .offer__cut::before {
+    left: 0;
+  }
+  .offer__cut::after {
+    left: 100%;
+  }
+
+  .offer__foot {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+  .offer__note {
+    color: var(--color-ink-soft);
+    font-size: var(--text-body);
+    max-width: 64ch;
+  }
+
+  @media (min-width: 48rem) {
+    .offer__head {
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .offer__price {
+      flex: 0 0 auto;
+      padding-top: 0.3rem;
+    }
+    .offer__list {
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem 2.5rem;
+    }
+    .offer__foot {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .offer__foot :global(.btn) {
+      flex: 0 0 auto;
+      width: auto;
+    }
+  }
+</style>
