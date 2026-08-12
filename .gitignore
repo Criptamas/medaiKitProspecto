@@ -9,6 +9,9 @@ node_modules/
 # astro
 .astro/
 
+# claude code — nunca rastrear los worktrees (evita gitlinks/submódulos fantasma)
+.claude/worktrees/
+
 # env & system
 .env
 .env.production
