@@ -1,0 +1,152 @@
+---
+import { diagnosis, diagnosisCaptures } from '../../data/playapuesta';
+---
+
+<section id="diagnostico" class="section section--tint" aria-labelledby="diag-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">{diagnosis.eyebrow}</p>
+      <h2 id="diag-title">{diagnosis.title}</h2>
+      <p class="lead measure">{diagnosis.lead}</p>
+    </div>
+
+    <ul class="diag reveal">
+      {
+        diagnosis.points.map((p) => (
+          <li class="diag__item">
+            <span class="diag__mark" aria-hidden="true" />
+            <h3 class="diag__title">{p.title}</h3>
+            <p class="diag__body">{p.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    {/* Captura de Roscadiz — se edita en src/data/playapuesta.ts (diagnosisCaptures) */}
+    {
+      diagnosisCaptures.length > 0 ? (
+        <div
+          class="captures-grid reveal"
+          role="group"
+          aria-label="Capturas que evidencian el gasto en anuncios de terceros"
+        >
+          {diagnosisCaptures.map((c) => (
+            <figure class="capture">
+              <img
+                src={c.src}
+                alt={c.alt}
+                width={c.width}
+                height={c.height}
+                loading="lazy"
+                decoding="async"
+              />
+              {c.caption && <figcaption class="capture__cap mono">{c.caption}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      ) : (
+        <figure class="captures reveal" aria-label="Captura pendiente de la Biblioteca de anuncios de Meta">
+          <div class="captures__slot">
+            <p class="mono">CAPTURA · ROSCADIZ EN META ADS</p>
+            <p class="captures__hint">
+              Guarda la imagen en <span class="mono">public/</span> y descoméntala en{' '}
+              <span class="mono">src/data/playapuesta.ts</span> (lista{' '}
+              <span class="mono">diagnosisCaptures</span>).
+            </p>
+          </div>
+        </figure>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .diag {
+    list-style: none;
+    margin: var(--space-block) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-card-gap);
+  }
+  .diag__item {
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    padding: clamp(1.25rem, 1rem + 1.2vw, 1.75rem);
+  }
+  .diag__mark {
+    display: block;
+    width: 2.5rem;
+    height: 0;
+    margin-bottom: 1.1rem;
+    border-top: 2px solid var(--color-orange);
+  }
+  .diag__title {
+    color: var(--color-ink);
+  }
+  .diag__body {
+    margin-top: 0.6rem;
+    color: var(--color-ink-soft);
+    max-width: 42ch;
+  }
+
+  /* Marcador de posición de la captura (mismo patrón que «La red») */
+  .captures {
+    margin: var(--space-block) 0 0;
+  }
+  .captures__slot {
+    border: 2px dashed var(--color-blue);
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--color-paper) 70%, transparent);
+    padding: clamp(2rem, 1.5rem + 3vw, 3.5rem) 1.5rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .captures__slot > .mono {
+    color: var(--color-blue-ink);
+    font-size: var(--text-mono);
+    letter-spacing: 0.04em;
+  }
+  .captures__hint {
+    color: var(--color-ink-soft);
+    font-size: var(--text-mono);
+    max-width: 44ch;
+  }
+
+  .captures-grid {
+    margin-top: var(--space-block);
+    display: grid;
+    gap: var(--space-card-gap);
+  }
+  .capture {
+    margin: 0;
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--color-paper);
+  }
+  .capture img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .capture__cap {
+    padding: 0.7rem 0.9rem;
+    font-size: var(--text-label);
+    letter-spacing: 0.04em;
+    color: var(--color-ink-soft);
+    border-top: 1px solid var(--color-line);
+  }
+
+  @media (min-width: 48rem) {
+    .diag {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .captures-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

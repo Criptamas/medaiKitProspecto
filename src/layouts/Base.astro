@@ -14,11 +14,23 @@ import '@fontsource/space-mono/latin-ext-700.css';
 interface Props {
   title?: string;
   description?: string;
+  /** Ruta canónica de la página (por defecto la home). Ej: '/playapuesta' */
+  path?: string;
+  /** Imagen OG específica de la página (ruta en /public). Por defecto la del sitio. */
+  ogImage?: string;
+  /** Texto alternativo de la imagen OG. */
+  ogAlt?: string;
 }
 
-const { title = site.title, description = site.description } = Astro.props;
-const canonical = new URL('/', site.domain).href;
-const ogImage = new URL(site.ogImage, site.domain).href;
+const {
+  title = site.title,
+  description = site.description,
+  path = '/',
+  ogImage: ogImageProp = site.ogImage,
+  ogAlt = 'Media kit de @elprospectove para agencias de loterías',
+} = Astro.props;
+const canonical = new URL(path, site.domain).href;
+const ogImage = new URL(ogImageProp, site.domain).href;
 ---
 
 <!doctype html>
@@ -46,7 +58,7 @@ const ogImage = new URL(site.ogImage, site.domain).href;
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:alt" content="Media kit de @elprospectove para agencias de loterías" />
+    <meta property="og:image:alt" content={ogAlt} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />

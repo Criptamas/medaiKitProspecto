@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { meta } from '../data/playapuesta';
+import PpNotice from '../components/pp/PpNotice.astro';
+import PpHero from '../components/pp/PpHero.astro';
+import PpDiagnostico from '../components/pp/PpDiagnostico.astro';
+import PpPropuesta from '../components/pp/PpPropuesta.astro';
+import PpPresupuesto from '../components/pp/PpPresupuesto.astro';
+import PpOferta from '../components/pp/PpOferta.astro';
+import PpCierre from '../components/pp/PpCierre.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base title={meta.title} description={meta.description} path={meta.path} ogImage={meta.ogImage} ogAlt={meta.ogAlt}>
+  <PpNotice />
+  <PpHero />
+  <main id="contenido">
+    <PpDiagnostico />
+    <PpPropuesta />
+    <PpPresupuesto />
+    <PpOferta />
+    <PpCierre />
+  </main>
+  <Footer />
+</Base>

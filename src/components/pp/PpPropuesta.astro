@@ -1,0 +1,54 @@
+---
+import { proposal } from '../../data/playapuesta';
+---
+
+<section id="propuesta" class="section" aria-labelledby="prop-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">{proposal.eyebrow}</p>
+      <h2 id="prop-title">{proposal.title}</h2>
+      <p class="lead measure">{proposal.lead}</p>
+    </div>
+
+    <div class="pillars">
+      {
+        proposal.pillars.map((p) => (
+          <article class="pillar reveal">
+            <span class="pillar__mark" aria-hidden="true" />
+            <h3 class="pillar__title">{p.title}</h3>
+            <p class="pillar__body">{p.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .pillars {
+    display: grid;
+    gap: var(--space-card-gap);
+  }
+  .pillar__mark {
+    display: block;
+    width: 2.5rem;
+    height: 0;
+    margin-bottom: 1.1rem;
+    border-top: 2px solid var(--color-blue-ink);
+  }
+  .pillar__title {
+    color: var(--color-blue-ink);
+  }
+  .pillar__body {
+    margin-top: 0.7rem;
+    color: var(--color-ink-soft);
+    max-width: 40ch;
+  }
+
+  @media (min-width: 48rem) {
+    .pillars {
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(1.5rem, 0.5rem + 2.5vw, 3rem);
+    }
+  }
+</style>
