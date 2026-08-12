@@ -29,7 +29,7 @@ export const site = {
 
 /** Construye un enlace de WhatsApp con el mensaje precargado. */
 export function waLink(plan?: string): string {
-  const base = 'Hola, vengo de la propuesta y me interesa';
+  const base = 'Negociemos';
   const text = plan ? `${base} el plan ${plan}.` : `${base} una colaboración.`;
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 }
